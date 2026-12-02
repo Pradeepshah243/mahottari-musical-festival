@@ -866,12 +866,16 @@ function Contact({ data }) {
 
 function App() {
   const [data, setData] = useState(seed);
+  const [contentReady, setContentReady] = useState(false);
   const [route, setRoute] = useState(location.hash.slice(2) || "home");
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     load()
-      .then(setData)
+      .then((result) => {
+        setData(result);
+        setContentReady(true);
+      })
       .catch((e) => setError(e.message));
     const change = () => {
       setRoute(location.hash.slice(2) || "home");
@@ -885,6 +889,13 @@ function App() {
     document.title =
       (pages.find((p) => p[0] === route)?.[1] || "Admin") + " | MMF 2026";
   }, [route]);
+  if (route === "admin" && !contentReady) {
+    return (
+      <div style={{ padding: "40px", textAlign: "center" }}>
+        {error || "Loading festival content..."}
+      </div>
+    );
+  }
   if (route === "admin")
     return (
       <Admin

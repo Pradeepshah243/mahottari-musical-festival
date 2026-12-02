@@ -134,6 +134,10 @@ export default function Admin({ data, onSave }) {
   const [expanded, setExpanded] = useState("");
   const [sidebar, setSidebar] = useState(false);
   useEffect(() => {
+    setDraft(structuredClone(data));
+    setBaseline(structuredClone(data));
+  }, [data]);
+  useEffect(() => {
     let active = true;
 
     async function restoreSession() {
