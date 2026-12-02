@@ -945,50 +945,6 @@ function App() {
         {route === "home" && (
           <>
             {" "}
-            <section className="hero">
-              <div className="hero-inner">
-                <div className="hero-copy">
-                  <div className="eyebrow">
-                    FIRST EDITION · J A L E S H W O R
-                  </div>
-                  <div className="festival-name">
-                    Mahottari Musical Festival 2026
-                  </div>
-                  <h1>
-                    Our roots.
-                    <br />
-                    Our rhythm.
-                    <br />
-                    <em>Our Mithila.</em>
-                  </h1>
-                  <p>
-                    A celebration of music, culture and the next generation. One
-                    stage. One community. Everyone welcome.
-                  </p>
-                  <div className="actions">
-                    <a className="btn" href="#/lineup">
-                      Explore the lineup ↗
-                    </a>
-                    <a className="btn outline" href="#/sponsor">
-                      Become a Sponsor ↗
-                    </a>
-                  </div>
-                  <div className="event">
-                    <span>{data.event.date}</span>
-                    <span>{data.event.time}</span>
-                    <span>{data.event.entry}</span>
-                  </div>
-                </div>
-                <div className="hero-art">
-                  <div className="orbit"></div>
-                  <img
-                    src={import.meta.env.BASE_URL + "assets/logo.jpg"}
-                    alt="Official Mahottari Musical Festival artwork"
-                  />
-                  <span className="stamp">{data.event.nepaliDate}</span>
-                </div>
-              </div>
-            </section>
             <HomeExtras data={data} asset={asset} />
           </>
         )}

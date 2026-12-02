@@ -6,155 +6,30 @@ import {
   FaYoutube,
   FaWhatsapp,
 } from "react-icons/fa";
+import "./home-reference.css";
 export function HomeExtras({ data, asset }) {
-  const artists = data.artists
-    .filter(
-      (a) =>
-        a.status === "Confirmed" &&
-        a.visible !== false &&
-        a.category === "Solo artist",
-    )
-    .slice(0, 4);
-  const stories = [
-    [
-      "Live music.",
-      "Discover the voices taking our stage.",
-      "lineup",
-      data.experience[0]?.photo || "",
-      "♪",
-    ],
-    [
-      "Our culture.",
-      "Celebrate the traditions of Mithila.",
-      "experience",
-      data.experience[1]?.photo || "",
-      "✦",
-    ],
-    [
-      "Our community.",
-      "Rooted in Jaleshwor. Open to everyone.",
-      "about",
-      data.experience[2]?.photo || "",
-      "❋",
-    ],
-  ];
-  const photo = (p, name, symbol) => (
-    <div className={"home-photo" + (!p ? " no-photo" : "")}>
-      <span aria-hidden="true">{symbol}</span>
-      {p && (
-        <img
-          src={asset(p)}
-          alt={name}
-          loading="lazy"
-          onError={(e) => (e.currentTarget.hidden = true)}
-        />
-      )}
-    </div>
-  );
-  return (
-    <>
-      <div className="home-facts">
-        {[
-          [data.event.date, data.event.time],
-          [data.event.venue, "Festival venue"],
-          [data.event.entry, "Everyone welcome"],
-        ].map(([a, b]) => (
-          <div key={a}>
-            <strong>{a}</strong>
-            <small>{b}</small>
-          </div>
-        ))}
-      </div>
-      <section className="section home-discover">
-        <div className="eyebrow">DISCOVER MMF</div>
-        <h2>One festival. Many experiences.</h2>
-        <div className="home-grid">
-          {stories.map(([title, desc, route, p, symbol]) => (
-            <a className="home-story" href={"#/" + route} key={route}>
-              {photo(p, title, symbol)}
-              <h3>{title}</h3>
-              <p>{desc}</p>
-              <strong>
-                {route === "lineup"
-                  ? "Explore lineup"
-                  : route === "experience"
-                    ? "Explore experience"
-                    : "Our story"}{" "}
-                ↗
-              </strong>
-            </a>
-          ))}
-        </div>
-      </section>
-      <section className="section home-artists">
-        <div className="home-heading">
-          <div>
-            <div className="eyebrow">MEET THE ARTISTS</div>
-            <h2>Taking the stage.</h2>
-          </div>
-          <a href="#/lineup">View full lineup ↗</a>
-        </div>
-        <div className="home-grid">
-          {artists.map((a) => (
-            <a className="home-story" href="#/lineup" key={a.name}>
-              {photo(a.photo, a.name, "♪")}
-              <div className="home-artist-caption">
-                <h3>{a.name}</h3>
-                <small>Live performance</small>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-      <section className="section home-partners">
-        <div className="eyebrow">MADE POSSIBLE TOGETHER</div>
-        <h2>Our official partners.</h2>
-        {
-          <div className="home-partner-group">
-            <div className="home-partner-grid">
-              {data.partners.map((p) => (
-                <div key={p.name}>
-                  <small>{p.role}</small>
-                  <div className="home-logo-slot">
-                    {p.photo ? (
-                      <img
-                        src={asset(p.photo)}
-                        alt={p.name}
-                        loading="lazy"
-                        onError={(e) => (e.currentTarget.hidden = true)}
-                      />
-                    ) : (
-                      <span>
-                        {p.name
-                          .split(/\s+/)
-                          .slice(0, 3)
-                          .map((w) => w[0])
-                          .join("")}
-                      </span>
-                    )}
-                  </div>
-                  <strong>{p.name}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
-        }
-        <a href="#/partners">Meet our partners ↗</a>
-      </section>
-      <section className="section home-join">
-        <h2>Be part of something meaningful.</h2>
-        <p>Join us in celebrating the spirit of Mithila.</p>
-        <div>
-          <a className="btn" href="#/sponsor">
-            Become a Sponsor ↗
-          </a>
-          <a className="btn outline" href="#/volunteer">
-            Join as a volunteer ↗
-          </a>
-        </div>
-      </section>
-    </>
-  );
+  const e = data.event;
+  const artists = (data.artists || []).filter(a => a.status === "Confirmed" && a.visible !== false && a.category === "Solo artist").slice(0,4);
+  const [selected, setSelected] = React.useState(null);
+  const dialog = React.useRef(null);
+  React.useEffect(() => { if(selected && dialog.current && !dialog.current.open) dialog.current.showModal(); }, [selected]);
+  const safe = v => { try { const u = new URL(v); return u.protocol === "https:" ? u.href : ""; } catch { return ""; } };
+  const image = (photo, name) => <>{photo && <img key={photo} src={asset(photo)} alt={name} loading="lazy" onError={ev => ev.currentTarget.hidden = true}/>}</>;
+  return <div className="mmf-reference">
+    <section className="ref-hero">
+      <div className="ref-copy"><div className="eyebrow">FIRST EDITION · JALESHWOR</div><h1>One festival.<br/>Many experiences.</h1><p>A celebration of music, culture, art and community in the heart of Mahottari. Live performances, cultural showcases and more — all at one festival.</p>
+      <div className="ref-features"><a href="#/lineup">♫ Live Music</a><a href="#/experience">✦ Cultural Performances</a><a href="#/about">♡ Community & Youth</a></div>
+      <div className="ref-actions"><a className="btn" href="#/lineup">Explore the Lineup →</a><a className="ref-outline" href={safe(e.facebook) || "#/contact"} target={safe(e.facebook) ? "_blank" : undefined} rel="noopener noreferrer">Get Your Festival Updates ♧</a></div></div>
+      <figure className="ref-collage"><img src={asset("mmf-hero-collage.webp")} alt="Illustrative festival concept: music, cultural dance and community"/><figcaption>Festival concept imagery</figcaption></figure>
+    </section>
+    <div className="ref-facts">{[["▣",e.date,e.nepaliDate],["⌖",e.venue,"Festival Venue"],["◇",e.entry,"Everyone welcome"]].map(([icon,title,sub])=><div key={title}><span>{icon}</span><div><strong>{title}</strong><small>{sub}</small></div></div>)}</div>
+    <section className="ref-section ref-artists"><div className="ref-stage"><div><div className="eyebrow">MEET THE ARTISTS</div><h2>Taking the stage.</h2><p>A vibrant lineup of artists, bands and cultural performances coming together for an unforgettable live experience in Jaleshwor.</p><div className="ref-actions"><a className="btn" href="#/lineup">View Full Lineup →</a><a className="ref-outline" href="#/experience">Explore Experience ↗</a></div></div><figure><img src={asset("mmf-stage-concept.webp")} alt="Illustrative concert stage concept"/><figcaption>Festival concept imagery</figcaption></figure></div>
+    <div className="ref-artist-grid">{artists.map((a,i)=><button type="button" className="ref-artist" key={`${a.name}-${i}`} onClick={()=>setSelected(a)}><span className="ref-initial">{a.name.split(/\s+/).slice(0,2).map(w=>w[0]).join("")}</span>{image(a.photo,a.name)}<span className="ref-artist-caption"><span><strong>{a.name}</strong><small>Live performance</small></span><b>→</b></span></button>)}</div>
+    <div className="ref-features ref-strip"><a href="#/lineup">♫ Renowned Artists</a><a href="#/lineup">♬ Live Bands</a><a href="#/experience">✦ Cultural Performances</a><a href="#/lineup">☆ Local Talents</a></div></section>
+    <section className="ref-section ref-partners" style={{backgroundImage: `url(${asset("mmf-partner-decoration.webp")})`}}><div className="eyebrow">MADE POSSIBLE TOGETHER</div><h2>Our official partners.</h2><p>A big thank you to our organizers, co-organizers, partners and supporters<br className="ref-break"/> who make this festival possible.</p><div className="ref-ornament">────── ✿ ──────</div><div className="ref-partner-grid">{(data.partners || []).map((p,i)=><a className="ref-partner" href="#/partners" key={`${p.name}-${i}`}><div className="ref-logo"><span>{p.name.split(/\s+/).slice(0,3).map(w=>w[0]).join("")}</span>{image(p.photo,p.name+" logo")}</div><small>{p.role}</small><strong>{p.name}</strong></a>)}</div><a className="ref-partner-link" href="#/partners">Meet our partners ↗</a></section>
+    <section className="section home-join"><h2>Be part of something meaningful.</h2><p>Join us in celebrating the spirit of Mithila.</p><div><a className="btn" href="#/sponsor">Become a Sponsor ↗</a><a className="btn outline" href="#/volunteer">Join as a volunteer ↗</a></div></section>
+    {selected && <dialog ref={dialog} className="lineup-dialog" aria-label={selected.name} onClose={()=>setSelected(null)} onClick={ev=>{if(ev.target===ev.currentTarget)dialog.current.close();}}><div className="lineup-dialog-inner"><button type="button" className="lineup-close" onClick={()=>dialog.current.close()} aria-label="Close">×</button><div className="ref-dialog-photo">{image(selected.photo,selected.name)}</div><h2>{selected.name}</h2><p>{selected.bio || "More artist information will be available soon."}</p>{safe(selected.youtube)&&<a className="btn" href={safe(selected.youtube)} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>}</div></dialog>}
+  </div>;
 }
 export function SiteFooter({ data, asset }) {
   return (
