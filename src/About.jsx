@@ -16,8 +16,6 @@ import {
   FaChevronRight,
 } from "react-icons/fa";
 
-
-
 const createMember = (name, role, photo, links = {}) => ({
   name,
   role,
@@ -136,14 +134,25 @@ function MemberCard({ member }) {
     <div className="mmf-member-photo">
       <span aria-hidden="true">{initials}</span>
 
-      <img
-        src={member.photo?.startsWith("https://") || member.photo?.startsWith("data:") ? member.photo : import.meta.env.BASE_URL + "assets/team/" + member.photo}
-        alt={member.name}
-        loading="lazy"
-        onError={(event) => {
-          event.currentTarget.style.display = "none";
-        }}
-      />
+      {member.photo && (
+        <img
+          key={member.photo}
+          src={
+            member.photo.startsWith("https://") ||
+            member.photo.startsWith("data:")
+              ? member.photo
+              : import.meta.env.BASE_URL + "assets/team/" + member.photo
+          }
+          alt={member.name}
+          loading="eager"
+          onLoad={(event) => {
+            event.currentTarget.style.display = "";
+          }}
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
+      )}
     </div>
   );
 
@@ -196,12 +205,20 @@ function MemberCard({ member }) {
 
 function TeamGroup({ group, variant = "primary" }) {
   if (!group?.members?.length) return null;
-  return <section className={`mmf-team-group mmf-team-${variant}`}>
-    <div className="mmf-group-heading"><h3 className="mmf-group-title">{group.title}</h3></div>
-    <div className="mmf-team-grid">{group.members.map((member, index) => <MemberCard key={`${member.name}-${index}`} member={member}/>)}</div>
-  </section>;
+  return (
+    <section className={`mmf-team-group mmf-team-${variant}`}>
+      <div className="mmf-group-heading">
+        <h3 className="mmf-group-title">{group.title}</h3>
+      </div>
+      <div className="mmf-team-grid">
+        {group.members.map((member, index) => (
+          <MemberCard key={`${member.name}-${index}`} member={member} />
+        ))}
+      </div>
+    </section>
+  );
 }
-export default function About({groups=committee,content={}}) {
+export default function About({ groups = committee, content = {} }) {
   return (
     <section id="about" className="section mmf-about">
       {/* Festival introduction */}
@@ -220,7 +237,10 @@ export default function About({groups=committee,content={}}) {
         <div className="mmf-about-copy">
           <h3>A celebration of who we are.</h3>
 
-          <p>{content.story || 'Mahottari Musical Festival is a community-driven cultural initiative bringing together contemporary music, traditional Maithili performances and regional talent on one stage.'}</p>
+          <p>
+            {content.story ||
+              "Mahottari Musical Festival is a community-driven cultural initiative bringing together contemporary music, traditional Maithili performances and regional talent on one stage."}
+          </p>
 
           <p>
             With its first edition in Jaleshwor, the festival aims to reconnect
@@ -230,7 +250,16 @@ export default function About({groups=committee,content={}}) {
           </p>
 
           <div className="mmf-about-actions">
-            <a className="btn" href="#/about" onClick={e=>{e.preventDefault();document.getElementById("committee")?.scrollIntoView({behavior:"smooth"})}}>
+            <a
+              className="btn"
+              href="#/about"
+              onClick={(e) => {
+                e.preventDefault();
+                document
+                  .getElementById("committee")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
               Meet our team
             </a>
 
@@ -296,7 +325,10 @@ export default function About({groups=committee,content={}}) {
 
           <h3>Our Mission</h3>
 
-          <p>{content.mission || "To preserve and promote Mithila's cultural heritage, support local and regional artists, empower young people and create an inclusive platform for artistic expression through music and cultural performances."}</p>
+          <p>
+            {content.mission ||
+              "To preserve and promote Mithila's cultural heritage, support local and regional artists, empower young people and create an inclusive platform for artistic expression through music and cultural performances."}
+          </p>
         </article>
 
         <article className="mmf-info-card">
@@ -306,7 +338,10 @@ export default function About({groups=committee,content={}}) {
 
           <h3>Our Vision</h3>
 
-          <p>{content.vision || "To establish Jaleshwor as a vibrant destination for cultural celebrations and develop Mahottari Musical Festival into a sustainable platform that connects generations, strengthens local communities and celebrates Mithila's identity."}</p>
+          <p>
+            {content.vision ||
+              "To establish Jaleshwor as a vibrant destination for cultural celebrations and develop Mahottari Musical Festival into a sustainable platform that connects generations, strengthens local communities and celebrates Mithila's identity."}
+          </p>
         </article>
       </div>
 
@@ -361,9 +396,7 @@ export default function About({groups=committee,content={}}) {
 
           <h2>Meet our team.</h2>
 
-          <p>
-            The people bringing music, culture and community together.
-          </p>
+          <p>The people bringing music, culture and community together.</p>
         </div>
 
         <TeamGroup group={groups[0]} />
